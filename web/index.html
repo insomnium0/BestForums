@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#151515" />
+    <title>BestForums</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <dialog id="media-dialog"><button class="window-close" data-close-media aria-label="Close">×</button><img id="large-media" alt="Expanded attachment" /></dialog>
+    <dialog id="qr-dialog"><button class="window-close" data-close-qr aria-label="Close">×</button><div class="title">SCAN BESTFORUMS SERVER QR</div><p>Point the camera at the QR printed by <code>npm run lan-server</code>.</p><video id="qr-video" playsinline muted></video></dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
