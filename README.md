@@ -7,11 +7,26 @@ profile avatars, Lobby chat, and direct messages persist on the server.
 
 ## Share a forum on one Wi-Fi network
 
-1. On one computer connected to the Wi-Fi, run `npm run lan-server`.
-2. The terminal prints a BestForums server QR code. On each phone, tap
-   **SCAN SERVER QR** on the sign-in screen and scan it; the server address is
-   filled in automatically.
-3. Create an account, then open **Local Communities** and tap **Connect to server**.
+1. On one computer connected to the Wi-Fi, run `npm run lan-server` and leave
+   that terminal window open. The server must be running before a phone can
+   connect.
+2. Scan the QR labeled **browser version** with the phone's normal camera. It
+   opens the website in the phone's browser; no Expo Go installation is needed.
+   The other QR is for adding the server to the mobile app.
+3. If port 3000 is already occupied, the launcher picks the next free port and
+   prints the matching QR URL. Use that printed URL rather than assuming port
+   3000.
+4. Create an account or sign in. The browser version uses the same server data
+   as the mobile app. Mobile app users can scan the mobile QR instead.
+
+If the terminal QR is too small to scan, open `http://localhost:PORT/browser-qr`
+on the computer running the server. Replace `PORT` with the port printed by
+`npm run lan-server`; this page shows a large QR and the matching link.
+
+The LAN server serves the browser app and API from the same selected port. For
+remote users, configure HTTPS/WSS using
+[the Internet hosting guide](docs/INTERNET_HOSTING.md); the browser QR then
+opens the secure public site.
 
 The host stores the complete shared history in `server/bestforums.sqlite` and
 keeps phone sync light by sending only the most recent 80 posts and 150 chat
@@ -46,8 +61,8 @@ archive directory are intentionally ignored by Git. For encrypted Internet
 access with `wss://`, Caddy, Dynamic DNS, router setup, and backups, follow
 [docs/LAPTOP_SERVER.md](docs/LAPTOP_SERVER.md).
 
-Passwords are hashed on the server; sessions are stored securely on each phone.
-The last signed-in account is restored unless the person logs out.
+Passwords are hashed on the server. Each client remembers its sign-in session
+until the person logs out.
 
 ## GIF search
 
@@ -78,6 +93,9 @@ If the phone cannot connect over the local network, run `npx expo start --tunnel
 
 ## Commands
 
+- `npm run web` — serve the browser client on port 5173 and print its QR.
+- `npm run lan-server` — start the API/WebSocket server and browser frontend; reuse an API server already listening on port 3000.
+- `npm run web:integrated` — start the API and browser client together on port 3000.
 - `npm start` — start Expo and show a QR code.
 - `npm run android` — start Expo and open an attached Android device or emulator.
 

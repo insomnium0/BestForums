@@ -1,26 +1,28 @@
 # BestForums Web
 
-This is a separate browser version of BestForums. It uses the existing
-`../server/index.js` server, SQLite database, accounts, posts, replies, direct
-messages, Lobby chat, and profile pictures—there is no second database.
+This is the standalone browser client. Users open it in a normal browser and do
+not need Expo Go or the BestForums mobile app. It uses the same Node server,
+SQLite database, accounts, posts, replies, direct messages, Lobby chat, and
+profile pictures as the mobile client.
 
-## Run locally
+## Run on a local Wi-Fi network
 
-From the repository root, use two terminals:
+From the repository root, start both services with one command:
 
 ```bash
+npm install
 npm run lan-server
-npm run web
 ```
 
-Open `http://localhost:5173` in a browser. To open it from a different device
-on the same Wi-Fi, replace `localhost` with this computer's Wi-Fi IP address,
-for example `http://192.168.1.10:5173`.
+The command starts the API on port 3000 and the browser client on port 5173. It
+reuses an existing BestForums server. If port 3000 belongs to another service,
+it selects the next free API port. Scan the browser QR printed in the terminal
+with the phone camera to open BestForums Web and prefill the proxied server
+address. Create an account or sign in; Expo is not required.
 
-On the sign-in page, enter the BestForums server address shown when you start
-the LAN server (for example `ws://192.168.1.10:3000`). This address is stored
-only in that browser. You can change and test it later from **Local
-Communities**.
+You can open the standalone browser client using the URL printed at startup.
+Allow the selected API and browser ports through the computer's private-network
+firewall so other devices on the same Wi-Fi can reach them.
 
 ## What is included
 
@@ -31,6 +33,22 @@ Communities**.
 - Profile-picture upload
 - Responsive Windows-98-inspired monochrome layout
 
-The browser version needs a secure `https://` page and `wss://` server before
-it can connect across the public Internet. On one LAN, `http://` and `ws://`
-work when the computer firewall permits ports 5173 and 3000.
+For Internet use, configure the HTTPS reverse proxy described in
+`../docs/INTERNET_HOSTING.md` and start the server with
+`BESTFORUMS_PUBLIC_URL=https://YOUR_DOMAIN npm run lan-server`. The browser QR
+will then open the HTTPS site and use its matching `wss://` server address.
+Do not expose port 3000 directly to the public Internet.
+
+For Internet hosting, use the integrated client through Caddy as described in
+`../docs/INTERNET_HOSTING.md`; the standalone preview server is for local
+development and LAN use.
+
+## KLIPY GIF search
+
+The post and reply composers include a KLIPY GIF search panel. Copy
+`config.local.example.js` to `config.local.js` and put your KLIPY app key in
+that local file. `config.local.js` is git-ignored. KLIPY requires API calls to
+come directly from the browser, so the app key is visible to web users; restrict
+it in the KLIPY Partner Dashboard and do not put a private server credential in
+this file. GIF media is loaded directly from KLIPY, and the search panel shows
+the required “Search KLIPY” placeholder and provider attribution.

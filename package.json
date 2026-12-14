@@ -9,8 +9,9 @@
   "scripts": {
     "start": "expo start --go",
     "android": "expo start --go --android",
-    "lan-server": "node server/index.js",
-    "web": "npm --prefix web start"
+    "lan-server": "node server/lan.js",
+    "web": "npm --prefix web start",
+    "web:integrated": "node server/index.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

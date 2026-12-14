@@ -7,9 +7,11 @@ BestForums now stores accounts, password hashes, sessions, posts, replies, profi
 1. Install current Node.js LTS from <https://nodejs.org>.
 2. In this project folder, run `npm install` once.
 3. Start the server with `npm run lan-server`.
-4. The server prints a BestForums QR code containing the laptop's LAN address. On every phone, tap **SCAN SERVER QR** on the sign-in screen and scan that code; then create an account and open **Local Communities** → **Connect to server**.
-5. If scanning is unavailable, find the laptop's IPv4 Wi-Fi address (`ipconfig` on Windows, `ip addr` on Linux, or `ipconfig getifaddr en0` on macOS) and enter `ws://LAPTOP_IP:3000` manually.
+4. The server prints a mobile QR and a clearly labeled **browser version** QR. To use the web version, scan the browser QR with the phone's normal camera. It opens BestForums in the browser and fills in the server address; Expo Go is not needed.
+5. If you scan the QR with the Expo app's scanner, it adds the server to the app instead of opening the website. Use the phone's normal camera for the browser QR. On the computer, open the browser URL printed by `npm run lan-server`. If entering a server address manually, use the IP and port printed in the `BestForums server` line; the port may be above 3000 when another service uses 3000.
 6. Keep the laptop awake and permit Node.js through the private-network firewall when prompted. The server and every phone must use the same Wi-Fi/LAN; guest Wi-Fi often blocks device-to-device traffic.
+
+If the terminal QR is hard to scan, open `http://localhost:PORT/browser-qr` on the computer, replacing `PORT` with the port shown in the startup output. This displays a large browser QR code.
 
 Each account is saved in SQLite, so a person can log into that same account from another phone. Passwords are never stored in plaintext.
 
@@ -23,7 +25,7 @@ The Expo QR code is only a way to install/open the development app. It does not 
 4. In the router, forward **only TCP 443** to the laptop. Do not forward port 3000.
 5. Allow TCP 443 through the laptop firewall.
 6. Start the forum with `BESTFORUMS_PUBLIC_URL=https://YOUR_HOSTNAME npm run lan-server`, then start/reload Caddy.
-7. In the app, enter `wss://YOUR_HOSTNAME`, sign in, and connect. Test on cellular data rather than your home Wi-Fi.
+7. Scan the browser QR printed by the server to open the web version, or visit `https://YOUR_HOSTNAME`. The web client uses `wss://YOUR_HOSTNAME` automatically. Mobile app users can scan the mobile QR. Test on cellular data rather than your home Wi-Fi.
 
 Caddy supplies HTTPS and secure WebSockets automatically. If your ISP uses carrier-grade NAT or blocks inbound ports, ordinary port-forwarding will not work; use a VPS/VPN tunnel provider or host the server on a small cloud VM instead.
 

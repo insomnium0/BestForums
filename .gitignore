@@ -4,6 +4,7 @@ dist/
 npm-debug.*
 .env
 .env.local
+web/config.local.js
 server/data.json
 server/bestforums.sqlite
 server/bestforums.sqlite-shm
